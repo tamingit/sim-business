@@ -1,0 +1,64 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    The Windows app: one SimBusiness.exe with the server, generator and React UI inside.
+    Build web/dist first (npm run build in web/), then:
+      dotnet publish src/Tx.Desktop -c Release
+    or run build-windows.ps1, which does both.
+  -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>Tx.Desktop</RootNamespace>
+    <AssemblyName>SimBusiness</AssemblyName>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Product>Sim Business</Product>
+    <Description>Sample transactional PostgreSQL database and generator for MCP development.</Description>
+    <Version>1.0.0</Version>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <!-- Lets the solution build on Linux/macOS too (the .exe still only runs on Windows). -->
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+  </PropertyGroup>
+
+  <!-- dotnet publish: a single self-contained .exe (no .NET install needed on the target PC). -->
+  <PropertyGroup>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <DebugType>embedded</DebugType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.*" />
+    <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="8.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Tx.Core\Tx.Core.csproj" />
+    <ProjectReference Include="..\Tx.Server\Tx.Server.csproj" />
+    <ProjectReference Include="..\Tx.Data.Npgsql\Tx.Data.Npgsql.csproj" />
+  </ItemGroup>
+
+  <!-- The React build, served from inside the .exe. -->
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\web\dist\**\*" LogicalName="wwwroot/%(RecursiveDir)%(Filename)%(Extension)" />
+    <EmbeddedResource Include="app.ico" LogicalName="app.ico" />
+  </ItemGroup>
+
+  <Target Name="CheckWebBuild" BeforeTargets="BeforeBuild">
+    <Error Condition="!Exists('..\..\web\dist\index.html')"
+           Text="The web UI isn't built yet. Run 'npm ci' and 'npm run build' in the web folder (or use build-windows.ps1), then build again." />
+  </Target>
+
+</Project>

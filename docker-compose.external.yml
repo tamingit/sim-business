@@ -1,0 +1,21 @@
+# The app only, pointed at a PostgreSQL server you already run.
+#   DB_CONNECTION="Host=myhost;Port=5432;Database=sim_business;Username=tx_app;Password=..." \
+#     docker compose -f docker-compose.external.yml up -d --build
+# The database user should own the database. If it can't create roles,
+# create the MCP login yourself with docs/mcp-reader.sql.
+
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    environment:
+      ConnectionStrings__Main: ${DB_CONNECTION:?Set DB_CONNECTION to an Npgsql connection string}
+      Mcp__ReaderUser: ${MCP_READER_USER:-mcp_reader}
+      Mcp__ReaderPassword: ${MCP_READER_PASSWORD:-mcp-reader}
+    ports:
+      - "${APP_PORT:-8080}:8080"
+    volumes:
+      - keys:/root/.aspnet/DataProtection-Keys
+
+volumes:
+  keys:

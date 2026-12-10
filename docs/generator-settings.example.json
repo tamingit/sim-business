@@ -1,0 +1,243 @@
+{
+  "TimeZone": "America/Chicago",
+  "DefaultRate": 10,
+  "CustomerCap": 500,
+  "VendorCap": 20,
+  "StaffCounts": {
+    "Sales": 10,
+    "Warehouse": 5,
+    "Billing": 4,
+    "Payables": 3,
+    "Executive": 3
+  },
+  "LocationWeights": [
+    1.25,
+    0.85,
+    1.3,
+    1,
+    0.8
+  ],
+  "SkipHolidays": true,
+  "Holidays": [
+    {
+      "Name": "New Year's Day",
+      "Rule": "fixed:01-01:observed"
+    },
+    {
+      "Name": "Martin Luther King Jr. Day",
+      "Rule": "nth:01:Monday:3"
+    },
+    {
+      "Name": "Washington's Birthday",
+      "Rule": "nth:02:Monday:3"
+    },
+    {
+      "Name": "Memorial Day",
+      "Rule": "last:05:Monday"
+    },
+    {
+      "Name": "Juneteenth",
+      "Rule": "fixed:06-19:observed"
+    },
+    {
+      "Name": "Independence Day",
+      "Rule": "fixed:07-04:observed"
+    },
+    {
+      "Name": "Labor Day",
+      "Rule": "nth:09:Monday:1"
+    },
+    {
+      "Name": "Columbus Day",
+      "Rule": "nth:10:Monday:2"
+    },
+    {
+      "Name": "Veterans Day",
+      "Rule": "fixed:11-11:observed"
+    },
+    {
+      "Name": "Thanksgiving Day",
+      "Rule": "nth:11:Thursday:4"
+    },
+    {
+      "Name": "Day after Thanksgiving",
+      "Rule": "nth:11:Thursday:4:+1"
+    },
+    {
+      "Name": "Christmas Day",
+      "Rule": "fixed:12-25:observed"
+    }
+  ],
+  "Levels": {
+    "Off": 0,
+    "Low": 0.1,
+    "Normal": 0.6,
+    "Peak": 1
+  },
+  "Actions": {
+    "CustomerOrder": {
+      "Odds": 28,
+      "Schedule": [
+        {
+          "Days": "Mon-Fri",
+          "From": 8,
+          "To": 17,
+          "Level": "Normal"
+        },
+        {
+          "Days": "Mon-Fri",
+          "From": 11,
+          "To": 14,
+          "Level": "Peak"
+        },
+        {
+          "Days": "Sat",
+          "From": 9,
+          "To": 13,
+          "Level": "Low"
+        }
+      ]
+    },
+    "ShipOrder": {
+      "Odds": 32,
+      "Schedule": [
+        {
+          "Days": "Mon-Fri",
+          "From": 8,
+          "To": 17,
+          "Level": "Normal"
+        },
+        {
+          "Days": "Mon-Fri",
+          "From": 11,
+          "To": 14,
+          "Level": "Peak"
+        }
+      ]
+    },
+    "InvoiceOrder": {
+      "Odds": 32,
+      "Schedule": [
+        {
+          "Days": "Mon-Fri",
+          "From": 8,
+          "To": 17,
+          "Level": "Normal"
+        },
+        {
+          "Days": "Mon-Fri",
+          "From": 11,
+          "To": 14,
+          "Level": "Peak"
+        }
+      ]
+    },
+    "CancelOrder": {
+      "Odds": 1,
+      "Schedule": [
+        {
+          "Days": "Mon-Fri",
+          "From": 8,
+          "To": 17,
+          "Level": "Normal"
+        }
+      ]
+    },
+    "CustomerPayment": {
+      "Odds": 10,
+      "Schedule": [
+        {
+          "Days": "All",
+          "From": 0,
+          "To": 24,
+          "Level": "Low"
+        },
+        {
+          "Days": "Mon-Fri",
+          "From": 8,
+          "To": 17,
+          "Level": "Normal"
+        }
+      ]
+    },
+    "ReceiveInventory": {
+      "Odds": 8,
+      "Schedule": [
+        {
+          "Days": "Mon,Wed,Fri",
+          "From": 9,
+          "To": 12,
+          "Level": "Normal"
+        }
+      ]
+    },
+    "PayVendors": {
+      "Odds": 3,
+      "Schedule": [
+        {
+          "Days": "Tue,Thu",
+          "From": 9,
+          "To": 15,
+          "Level": "Normal"
+        }
+      ]
+    }
+  },
+  "CustomerHabits": {
+    "OnTimePct": 70,
+    "LatePct": 25,
+    "NeverPct": 5,
+    "WeeklyPaymentDay": true,
+    "OnTimeDaysEarlyMax": 5,
+    "LateDaysMin": 5,
+    "LateDaysMax": 45,
+    "NeverUnpaidPct": 30
+  },
+  "VendorHabits": {
+    "WhenDemandedPct": 15,
+    "PayDaysEarly": 3,
+    "DemandedLateDaysMin": 7,
+    "DemandedLateDaysMax": 28
+  },
+  "LeftOutInvoicePct": 3,
+  "LeftOutLateDaysMin": 7,
+  "LeftOutLateDaysMax": 30,
+  "PartialPaymentPct": 10,
+  "PassOverPct": 5,
+  "RestockPct": 80,
+  "TypicalVendorPct": 85,
+  "ReorderPoint": 8,
+  "RestockTargetMin": 20,
+  "RestockTargetMax": 40,
+  "MaxReceiptLines": 6,
+  "LinePriceVariationPct": 5,
+  "PriceChanges": {
+    "AverageDays": 60,
+    "MaxPct": 25,
+    "SmallSharePct": 80,
+    "SmallMaxPct": 4,
+    "IncreasePct": 60
+  },
+  "Terms": [
+    {
+      "Name": "Due on receipt",
+      "Days": 0,
+      "Weight": 10
+    },
+    {
+      "Name": "Net 15",
+      "Days": 15,
+      "Weight": 20
+    },
+    {
+      "Name": "Net 30",
+      "Days": 30,
+      "Weight": 55
+    },
+    {
+      "Name": "Net 45",
+      "Days": 45,
+      "Weight": 15
+    }
+  ]
+}

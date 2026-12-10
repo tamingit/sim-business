@@ -1,0 +1,45 @@
+# One complete copy: the app plus its own PostgreSQL.
+#   cp .env.example .env    (then change the passwords)
+#   docker compose up -d --build
+# Web app: http://localhost:${APP_PORT:-8080}
+# MCP servers connect to PostgreSQL on localhost:${DB_PORT:-5432} as ${MCP_READER_USER:-mcp_reader}.
+
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: sim_business
+      POSTGRES_USER: tx_app
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-change-me}
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tx_app -d sim_business"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      ConnectionStrings__Main: "Host=db;Port=5432;Database=sim_business;Username=tx_app;Password=${DB_PASSWORD:-change-me}"
+      Mcp__ReaderUser: ${MCP_READER_USER:-mcp_reader}
+      Mcp__ReaderPassword: ${MCP_READER_PASSWORD:-mcp-reader}
+      # Optional: mount a generator-settings.json and point at it.
+      # Generator__SettingsFile: /config/generator-settings.json
+    ports:
+      - "${APP_PORT:-8080}:8080"
+    volumes:
+      - keys:/root/.aspnet/DataProtection-Keys
+      # - ./generator-settings.json:/config/generator-settings.json:ro
+
+volumes:
+  pgdata:
+  keys:

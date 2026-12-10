@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Development/test driver: runs SQL through the psql command-line client.
+       Used to build and test without NuGet. Production uses Tx.Data.Npgsql. -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Tx.Core\Tx.Core.csproj" />
+  </ItemGroup>
+
+</Project>
